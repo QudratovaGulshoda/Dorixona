@@ -10,6 +10,7 @@ declare module "next-auth" {
   }
   interface Session {
     user: {
+      id?: string;
       role?: Role;
       branchId?: string | null;
       permissions?: string[];

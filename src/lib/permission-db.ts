@@ -30,6 +30,7 @@ export async function readUserAccess(userId: string, role?: string | null) {
     if (rows.length > 0) return { permissions, editPermissions };
   } catch (error) {
     console.error("Permission jadvali o'qilmadi:", error);
+    return { permissions: [], editPermissions: [] };
   }
 
   const fallback = defaultPermissionsForRole(role);

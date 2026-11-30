@@ -404,3 +404,43 @@ Boshlang'ich HTML maketni ko'rish uchun: `design/dorixona_platform_dashboard.htm
 ---
 
 *Bu reja boshlang'ich — birgalikda muhokama qilib to'ldiramiz.*
+
+
+### Dorilar va xarid nazorati (3-bosqich)
+
+Ombor → **Dorilar va xarid nazorati** (`/ombor/aqlli-nazorat`) qoldiq yetadigan
+kun, buyurtma tavsiyasi, sotuvsiz qoldiq qiymati, filiallararo taqsimlash,
+partiya muddati va topilmagan dori so‘rovlarini ko‘rsatadi. API yoki model
+chaqirig‘i talab qilinmaydi; hisob deterministik va har mahsulotda izohlanadi.
+
+Ishga tushirishdan oldin odatdagi migratsiya jarayonida
+`20261130160000_inventory_control` migratsiyasini qo‘llang
+(`npx prisma migrate deploy`). Bu `InventoryControlEntry` yordamchi jadvalini
+yaratadi; F-Apteka qoldig‘i va savdo tarixi o‘zgarmaydi. Jadval yo‘qligi bo‘sh
+natija sifatida talqin qilinmaydi. Prisma’dagi POLICY va BATCH uchun qisman
+unikal indekslar migratsiya SQL’ida saqlanadi.
+
+Har dori × dorixona uchun yetkazish, xavfsizlik va qo‘shimcha qoplash kunlarini
+kiriting; mavjud ochiq buyurtmalarning kelish sanasi va qolgan miqdorini qayd
+qiling. Tezlik = oldingi 30 tugallangan kalendar kunidagi sotilgan miqdor / 30.
+Maqsad = tezlik × (yetkazish + xavfsizlik + qoplash kunlari).
+Buyurtma = yuqoriga yaxlitlangan max(0, maqsad − qoldiq − maqsad davrida
+keladigan ochiq buyurtmalar). Kechikkan buyurtmalar alohida belgilanadi.
+Qisman kelgan buyurtmani yoping va qolgan qismini yangi qayd sifatida kiriting.
+Nol sotuv, filial bo‘yicha savdo yo‘qligi, sozlama yo‘qligi yoki 24 soatdan eski
+qoldiqda buyurtma miqdori taxmin qilinmaydi. Importning to‘liqligi hali
+avtomatik tasdiqlanmaydi; import uzilishlari natijani kamaytirishi mumkin.
+
+Omborni ko‘rish/o‘zgartirish ruxsatlari serverda tekshiriladi. Xodim faqat
+biriktirilgan dorixonasi bilan ishlaydi; filiallararo ko‘rinish OWNER/MANAGER
+uchun ochiq. Tavsiyani ombor tahrir ruxsati bor PHARMACIST, MANAGER yoki OWNER
+izoh bilan ma’qullaydi/rad etadi. Tekshiruvchi, sana, qaror va hisobning
+fingerprint’i saqlanadi; hisob o‘zgarsa eski ma’qullash joriy tavsiyaga
+ko‘chmaydi. Bu tashqi yetkazib beruvchiga buyurtma yubormaydi.
+
+Partiya qoldiqlari alohida qo‘lda kuzatiladi; bir xil raqamni qayta kiritish
+uni yangilaydi, nol qoldiq partiyani yopadi. Ular avtomatik ravishda sotuvga
+bog‘lanmagan. Transfer takliflari donorning maqsad zaxirasini saqlaydi va
+bir qoldiqni takror taqsimlamaydi; ular xarid tavsiyasidan avtomatik ayirilmaydi.
+
+Tekshiruv: `node --import tsx --test src/lib/inventory-control/engine.test.ts`.

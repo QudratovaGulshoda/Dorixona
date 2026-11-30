@@ -24,6 +24,8 @@ export const authConfig = {
       const isOnLogin = nextUrl.pathname.startsWith("/login");
 
       if (isOnLogin) {
+        // A server permission check may send an inactive session back to login.
+        if (nextUrl.searchParams.get("inactive") === "1") return true;
         if (isLoggedIn) {
           const allowedPath = firstAllowedPath(auth?.user?.role, auth?.user?.permissions);
           if (allowedPath !== "/login") {

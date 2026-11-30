@@ -32,6 +32,7 @@ model User {
   telegramId   BigInt?   @unique // xodim Telegram'i (Mini App'ga birinchi kirganda bog'lanadi)
   branchId     String?
   branch       Branch?   @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  inventoryControlEntries InventoryControlEntry[]
   employee     Employee? // ixtiyoriy: kirish profili xodimga bog'lanishi mumkin
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -52,6 +53,7 @@ model Branch {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  inventoryControlEntries InventoryControlEntry[]
   users     User[]
   employees Employee[]
   products  Product[]
@@ -120,6 +122,7 @@ model Product {
   branchId String
   branch   Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
 
+  inventoryControlEntries InventoryControlEntry[]
   saleItems      SaleItem[]
   stockMovements StockMovement[]
 
@@ -590,4 +593,23 @@ model CashierShift {
 
   @@unique([unit, shiftId, userId])
   @@index([day])
+}
+
+// Supplemental purchase control. Partial unique indexes for POLICY and BATCH
+// are maintained by migration 20261130160000_inventory_control.
+model InventoryControlEntry {
+  id        String   @id
+  branchId  String
+  branch    Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  unit      String
+  kind      String
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  data      Json
+  createdBy String
+  author    User     @relation(fields: [createdBy], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([branchId, unit, kind], map: "InventoryControlEntry_branchId_unit_kind_idx")
 }

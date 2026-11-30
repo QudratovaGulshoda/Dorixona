@@ -54,6 +54,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     session({ session, token }) {
+      if (token.sub) session.user.id = token.sub;
       if (token.role) session.user.role = token.role as typeof session.user.role;
       if (token.branchId) session.user.branchId = token.branchId as string;
       session.user.permissions = Array.isArray(token.permissions)
