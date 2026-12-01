@@ -1,7 +1,7 @@
 import { requirePagePermission } from "@/lib/page-access";
 import { getInventoryData } from "@/lib/queries";
 import { formatDate, formatNumber, formatTime } from "@/lib/format";
-import { MetricCard, PageHeader } from "@/components/ui";
+import { MetricCard } from "@/components/ui";
 import { InventoryPanel } from "@/components/panels/InventoryPanel";
 import { getStockByUnit } from "@/lib/stock-by-unit";
 import { currentFilial } from "@/lib/filial-server";
@@ -33,7 +33,7 @@ export default async function OmborPage() {
 
   return (
     <div>
-      <PageHeader title="Ombor holati" subtitle={unitView ? `${filial} dorixonasi qoldig'i` : "Qoldiq va harakatlar nazorati"} />
+      <h1 className="sr-only">Ombor holati</h1>
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <MetricCard label="Jami pozitsiya" value={String(view.totalCount)} sub="Aktiv mahsulotlar" />
