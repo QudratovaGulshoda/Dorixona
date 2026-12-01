@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { requirePagePermission } from "@/lib/page-access";
 import { getInventoryData } from "@/lib/queries";
 import { formatDate, formatNumber, formatTime } from "@/lib/format";
@@ -34,7 +33,7 @@ export default async function OmborPage() {
 
   return (
     <div>
-      <PageHeader action={<Link href="/ombor/aqlli-nazorat" className="btn btn-primary">Dorilar va xarid nazorati</Link>} title="Ombor holati" subtitle={unitView ? `${filial} dorixonasi qoldig'i` : "Qoldiq va harakatlar nazorati"} />
+      <PageHeader title="Ombor holati" subtitle={unitView ? `${filial} dorixonasi qoldig'i` : "Qoldiq va harakatlar nazorati"} />
 
       <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <MetricCard label="Jami pozitsiya" value={String(view.totalCount)} sub="Aktiv mahsulotlar" />

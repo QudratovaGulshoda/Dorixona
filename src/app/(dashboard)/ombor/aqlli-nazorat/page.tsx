@@ -1,5 +1,4 @@
 import { requirePagePermission } from "@/lib/page-access";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Card, MetricCard, PageHeader } from "@/components/ui";
 import { InventoryControlForm } from "@/components/InventoryControlForm";
@@ -46,7 +45,7 @@ export default async function InventoryControlPage({ searchParams }: { searchPar
     .sort((a, b) => a.batch.expiry.localeCompare(b.batch.expiry));
   const near = new Date(`${data.today}T00:00:00Z`).getTime() + 90 * 864e5;
   return <div className="space-y-5">
-    <PageHeader title="Dorilar va xarid nazorati" subtitle={`${data.selected} · Savdo: ${data.from} — ${data.to} (30 tugallangan kun)`} action={<Link className="btn" href="/ombor">Omborga qaytish</Link>} />
+    <PageHeader title="Dorilar va xarid nazorati" subtitle={`${data.selected} · Savdo: ${data.from} — ${data.to} (30 tugallangan kun)`} />
     <p className="rounded-lg border border-edge bg-card p-4 text-sm text-muted">Tavsiyalarni farmatsevt yoki xarid mas’uli tekshiradi. Tekshiruv buyurtma yubormaydi va qoldiqni o‘zgartirmaydi. Sotuv tezligi import qilingan SaleItem bandlariga asoslanadi; importdagi uzilishlar va dori mavjud bo‘lmagan kunlar talabni kamaytirib ko‘rsatishi mumkin. Yetishmagan filial qoldig‘i nol deb olinmaydi. Partiya qaydlari buyurtma hisobidan avtomatik ayirilmaydi.</p>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <MetricCard label="Tugash xavfi / tugagan" value={String(rows.filter(r => ["Tugagan", "Tugash xavfi"].includes(r.risk)).length)} sub="Joriy qoldiq va tezlik" />
